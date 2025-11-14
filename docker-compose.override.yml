@@ -1,0 +1,30 @@
+# Development overrides
+version: '3.8'
+
+services:
+  backend:
+    environment:
+      - NODE_ENV=development
+      - DEBUG=*
+    volumes:
+      - ./backend:/app
+      - /app/node_modules
+    command: npm run dev
+
+  frontend:
+    environment:
+      - NODE_ENV=development
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    command: npm run dev
+
+  postgres:
+    environment:
+      - POSTGRES_DB=energy_platform_dev
+    ports:
+      - "5432:5432"
+
+  redis:
+    ports:
+      - "6379:6379"

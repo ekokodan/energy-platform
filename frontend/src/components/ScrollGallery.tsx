@@ -3,6 +3,7 @@
 import { useRef, useEffect, useState } from 'react'
 import Image from 'next/image'
 import { motion, useScroll, useTransform, useSpring } from 'framer-motion'
+import { Parallax } from './ScrollAnimations'
 
 interface GalleryItem {
   image: string
@@ -115,16 +116,18 @@ export function ScrollGallery({ items, className = '' }: ScrollGalleryProps) {
                 zIndex: items.length - index,
               }}
             >
-              <Image
-                src={item.image}
-                alt={item.title}
-                fill
-                className="object-cover"
-                priority={index === 0}
-                quality={90}
-                sizes="100vw"
-                unoptimized={item.image.includes('unsplash')}
-              />
+              <Parallax>
+                <Image
+                  src={item.image}
+                  alt={item.title}
+                  fill
+                  className="object-cover"
+                  priority={index === 0}
+                  quality={90}
+                  sizes="100vw"
+                  unoptimized={item.image.includes('unsplash')}
+                />
+              </Parallax>
               
               {/* Overlay gradient */}
               <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-black/50" />
